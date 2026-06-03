@@ -1,0 +1,31 @@
+<div class="container"> 
+    <h2>코드 수정</h2>
+    <form action="/code/update_process" method="post" >
+  
+        <input type="hidden" name="main_id" value="<%= code.main_id %>">
+        <input type="hidden" name="sub_id" value="<%= code.sub_id %>">
+
+        <div class="mb-3">
+            <label class="form-label">대분류명</label> 
+            <input class="form-control" type="text" name="main_name" value="<%= code.main_name %>" style="width:300px;" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">소분류명</label> 
+            <input class="form-control" type="text" name="sub_name" value="<%= code.sub_name %>" style="width:300px;" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">시작일</label> 
+            <input class="form-control" type="text" name="start" value="<%= code.start %>" readonly style="width:300px;" />
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">종료일</label> 
+            <input class="form-control" type="text" name="end" value="<%= code.end %>" style="width:300px;" />
+        </div>
+		
+        <button class="btn btn-outline-primary btn-sm" type="submit">수정</button>
+        <a href="/code/view"><button class="btn btn-outline-primary btn-sm" type="button">코드 목록 돌아가기</button></a>
+   </form>
+</div>

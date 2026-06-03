@@ -1,0 +1,37 @@
+<table class="table table-bordered ">
+    <thead class="table-light">
+        <tr style="text-align: center; vertical-align: middle;">
+            <th>상품</th>
+            <th>상품명</th>
+            <th>단가</th>
+            <th>구매량</th>
+            <th>총금액</th>
+            <th>구매일</th>
+            <th>취소여부</th>
+        </tr>
+    </thead>
+    
+    <tbody>
+    <% for(var i = 0; i < products.length; i++) { %>
+    <tr style="text-align: center; vertical-align: middle;">
+        <td>
+            <a href="/detail/<%= products[i].prod_id %>" style="text-decoration: none;">
+                <img src="/images/<%= products[i].image %>" style="width:100px; height:100px;">
+            </a>
+        </td>
+        <td><%= products[i].name %></td>
+        <td><%= products[i].price.toLocaleString() %>원</td>
+        <td><%= products[i].qty %>개</td> 
+        <td><%= products[i].total.toLocaleString() %>원</td>
+        <td><%= products[i].date %></td> 
+        <td>
+           <% if (products[i].cancel === 'N') { %>
+                <a href="/purchase/cancel/<%= products[i].purchase_id %>" style="text-decoration: none;">구매취소</a>
+            <% } else { %>
+                취소된 상품
+            <% } %>
+        </td>
+    </tr>
+    <% } %>
+    </tbody>
+</table>

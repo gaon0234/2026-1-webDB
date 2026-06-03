@@ -1,0 +1,39 @@
+<h1><%= btname[0].title %></h1>
+
+<table class="table table-bordered border-primary">
+    <tr><td>작성자</td><td>제목</td><td>날짜</td></tr> 
+    
+    <% if (boards.length > 0) { %>
+        <% for(var i=0; i < boards.length; i++) { %>
+            <tr>
+                <td><%= boards[i].name %></td>
+                <td>
+                    <a href="/board/detail/<%=boards[i].board_id%>/<%=pNum%>">
+                        <%= boards[i].title %>
+                    </a>
+                </td>
+                <td><%= boards[i].date %></td>
+            </tr>
+        <% } %>
+    <% } %>
+</table>   
+
+<% if (boards.length === 0) { %>
+        <p>글쓰기 버튼으로 글을 작성하세요.</p>
+    <% } %>
+
+<div class="d-grid gap-2 d-md-flex justify-content-md-end">
+    <% if (cls === 'MNG' || (cls === 'CST' && btname[0].write_YN === 'Y')) { %>
+       <a href="/board/create/<%= btname[0].type_id %>"> <button type="button" class="btn btn-info me-md-2">글쓰기</button> </a>
+    <% } %>
+</div>
+
+<% var j=1;
+    while(j <= totalPages) {
+        if(j == pNum) { %>
+            <span style="font-weight: bold;"><%=j%></span> &nbsp;&nbsp;
+        <% } else { %>
+            <span><a href="/board/view/<%=btname[0].type_id%>/<%=j%>"><%=j%></a></span> &nbsp;&nbsp;
+        <%  }
+        j++;
+}%>

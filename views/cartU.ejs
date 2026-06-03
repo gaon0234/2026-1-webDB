@@ -1,0 +1,32 @@
+<div class="container">	
+    <h2>cart 테이블 수정</h2>
+    <form action="/cartupdate_process" method="post">
+        <input type="hidden" name="purchase_id" value="<%= cart.purchase_id %>" />
+
+        <div class="mb-3">
+            <label class="form-label" for="id">고객</label> 
+            <select name="loginid" id="id" class="form-select" style="width:300px;">
+                <% for(var i = 0; i < clients.length; i++) { %>
+                    <option value="<%= clients[i].loginid %>" <%= (clients[i].loginid === cart.loginid) ? 'selected' : '' %>><%= clients[i].name %></option>
+                <% } %>
+            </select>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label" for="id2">상품</label> 
+            <select name="prod_id" id="id2" class="form-select" style="width:300px;">
+                <% for(var i = 0; i < products.length; i++) { %>
+                    <option value="<%= products[i].prod_id %>" <%= (products[i].prod_id === cart.prod_id) ? 'selected' : '' %>><%= products[i].name %></option>
+                <% } %>
+            </select>
+        </div>
+   
+        <div class="mb-3">
+            <label class="form-label" for="id_date">날짜 </label> 
+            <input class="form-control" type="text" id="id_date" name="date" value="<%= cart.date %>" readonly style="width:300px; background-color:rgb(204, 203, 203);"/>
+        </div>
+        
+        <button class="btn btn-outline-primary btn-sm" type="submit">수정</button>
+        <a href="/purchase/cartview"><button class="btn btn-outline-primary btn-sm" type="button">카트 목록 돌아가기</button></a>
+    </form>
+</div>

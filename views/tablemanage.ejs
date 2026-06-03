@@ -1,0 +1,22 @@
+<div class="container mt-3">
+    <table class="table table-bordered table-hover">
+        <thead class="table-primary" style="text-align: center;">
+            <tr>
+                <th>테이블 명</th>
+                <th>테이블 설명</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% for(var i = 0; i < tables.length; i++) { %>
+            <tr>
+                <td style="font-weight: bold;">
+                    <a href="/table/view/<%= tables[i].TABLE_NAME %>" style="text-decoration: none;">
+                        <%= tables[i].TABLE_NAME %>
+                    </a>
+                </td>
+                <td><%= tables[i].TABLE_COMMENT %></td>
+            </tr>
+            <% } %>
+        </tbody>
+    </table>
+</div>

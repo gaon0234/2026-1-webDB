@@ -1,0 +1,47 @@
+<div class="container"> 
+    <h2>관리자 기능 : 회원 정보 수정</h2>
+    <form action="/person/update_process" method="post">
+        
+		<input type="hidden" name="loginid" value="<%= person.loginid %>">
+
+        <div class="mb-3">
+            <label class="form-label" for="id">PW</label> 
+            <input class="form-control" type="text" name="password" value="<%= person.password %>" placeholder="패스워드를 입력해 주세요" style="width:300px;" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="id">이름</label> 
+            <input class="form-control" type="text" name="name" value="<%= person.name %>" placeholder="이름을 입력해 주세요" style="width:300px;" />
+        </div>
+        
+        <div class="mb-3" >
+            <label class="form-label" for="id">성별</label>&nbsp;&nbsp;&nbsp; 
+            <input type="radio" name="mf" value="M" <%= person.mf === 'M' ? 'checked' : '' %> />&nbsp;남자&nbsp;&nbsp;&nbsp; 
+            <input type="radio" name="mf" value="F" <%= person.mf === 'F' ? 'checked' : '' %> />&nbsp;여자
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label" for="id">주소</label> 
+            <input class="form-control" type="text" name="address" value="<%= person.address %>" placeholder="주소를 입력해 주세요" style="width:300px;" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="id">전화번호</label> 
+            <input class="form-control" type="text" name="tel" value="<%= person.tel %>" placeholder="000-0000-0000" style="width:300px;" />
+        </div>
+        <div class="mb-3">
+            <label class="form-label" for="id">생일</label> 
+            <input class="form-control" type="text" name="birth" value="<%= person.birth %>" placeholder="YYYYMMDD" style="width:300px;" />
+        </div>
+        
+        <div class="mb-3">
+            <label class="form-label" for="id_main">CLASS </label> 
+            <select name="class" id="id_main" class="form-select" style="width:100px; display:inline-block;">
+                <option value="MNG" <%= person.class === 'MNG' ? 'selected' : '' %>>관리자</option>
+                <option value="CST" <%= person.class === 'CST' ? 'selected' : '' %>>고객</option>
+                <option value="CEO" <%= person.class === 'CEO' ? 'selected' : '' %>>경영자</option>
+            </select>
+        </div>
+
+        <button class="btn btn-outline-primary btn-sm" type="submit">수정</button>
+        <a href="/person/view"><button class="btn btn-outline-primary btn-sm" type="button">고객 목록 돌아가기</button></a>
+    </form>
+</div>

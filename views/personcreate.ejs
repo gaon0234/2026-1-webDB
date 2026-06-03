@@ -1,0 +1,58 @@
+<div class="container">	
+
+	
+		<h2><%= cls === 'NON' ? '회원가입' : '관리자 기능 : 회원생성' %></h2>
+		<form action="/person/create_process" method="post">
+					
+			<div class="mb-3">
+				<label class="form-label" for="id">ID</label> 
+				<input class="form-control" type="text" name="loginid" placeholder="아이디를 입력해 주세요" style = "width:300px;" />
+			</div>
+			<div class="mb-3">
+				<label class="form-label" for="id">PW</label> 
+				<input class="form-control" type="text" name="password" placeholder="패스워드를 입력해 주세요" style = "width:300px;" />
+			</div>
+			<div class="mb-3" >
+				<label class="form-label" for="id">이름</label> 
+				<input class="form-control" type="text" name="name" placeholder="이름을 입력해 주세요" value="" style = "width:300px;" />
+			</div>
+			<div class="mb-3" >
+				<label class="form-label" for="id">성별</label>&nbsp;&nbsp;&nbsp; 
+				<input  type="radio" name="mf" value="M" checked />&nbsp;남자&nbsp;&nbsp;&nbsp; 
+				<input  type="radio" name="mf" value="F" />&nbsp;여자
+			</div>
+			<div class="mb-3">
+				<label class="form-label" for="id">주소</label> 
+				<input class="form-control" type="text" name="address" placeholder="주소를 입력해 주세요" value="" style = "width:300px;" />
+			</div>
+			<div class="mb-3">
+				<label class="form-label" for="id">전화번호</label> 
+				<input class="form-control" type="text" name="tel" placeholder="000-0000-0000" value="" style = "width:300px;" />
+			</div>
+			<div class="mb-3">
+				<label class="form-label" for="id">생일</label> 
+				<input class="form-control" type="text" name="birth" placeholder="YYYYMMDD" value="" style = "width:300px;" />
+			</div>
+			<% if (cls === 'NON') { %>
+            <input type="hidden" name="class" value="CST" />
+        <% } else { %>
+            <div class="mb-3">
+                <label class="form-label" for="id_main">CLASS </label> 
+                <select name="class" id="id_main" class="form-select" style="width:100px; display:inline-block;">
+                    <option value="MNG">관리자</option>
+                    <option value="CST">고객</option>
+                    <option value="CEO">경영자</option>
+                </select>
+            </div>
+        <% } %>
+
+        <button class="btn btn-outline-primary btn-sm" type="submit">입력</button>
+        
+        <% if (cls !== 'NON') { %>
+            <a href="/person/view"><button class="btn btn-outline-primary btn-sm" type="button">고객 목록 돌아가기</button></a>
+        <% } %>
+    </form>
+
+	 	
+</div>
+	

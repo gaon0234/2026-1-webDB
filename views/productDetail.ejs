@@ -1,0 +1,22 @@
+<table class="table table-bordered ">
+    <form method="post">
+    <input type="hidden" name="prod_id" value="<%= product.prod_id %>">
+
+    <tr>
+        <td rowspan="6"><img src="/images/<%= product.image %>" style="width:300px; height:300px; "></td>
+        <td><h3><%= product.name %></h3></td>
+    </tr>
+    <tr> <td>가격 : <%= product.price.toLocaleString() %> 원</td></tr>
+    <tr> <td>브랜드 : <%= product.brand %></td></tr>
+    <tr> <td>공급업체 : <%= product.supplier %></td></tr>  
+
+    <% if(login) { %>
+    <tr>
+        <td>
+            <button class="btn btn-outline-primary btn-sm" formaction="/purchase/detail/<%= product.prod_id %>" type="submit">구매</button>
+            <button class="btn btn-outline-primary btn-sm" formaction="/purchase/cart" type="submit">장바구니</button>
+        </td>
+    </tr>
+    <% } %>
+    </form>   
+</table>

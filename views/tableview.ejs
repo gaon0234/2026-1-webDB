@@ -1,0 +1,37 @@
+<div class="container mt-4">
+    <h3 style="font-weight: bold; margin-bottom: 20px;"><%= tableName %> 자료 목록</h3>
+    
+    <table class="table table-bordered table-hover" style="text-align: center; vertical-align: middle;">
+        <thead class="table-primary">
+            <tr>
+                <% for(var i = 0; i < columns.length; i++) { %>
+                    <th><%= columns[i].COLUMN_COMMENT || columns[i].COLUMN_NAME %></th>
+                <% } %>
+                <th>생성</th>
+                <th>수정</th>
+                <th>삭제</th>
+            </tr>
+        </thead>
+        
+        <tbody>
+            <% for(var i = 0; i < tableData.length; i++) { %>
+<tr>
+    <% for(var j = 0; j < columns.length; j++) { %>
+        <td><%= tableData[i][columns[j].COLUMN_NAME] %></td>
+    <% } %>
+    
+    <% var pkName = columns[0].COLUMN_NAME; %>
+    <% var pkValue = tableData[i][pkName]; %>
+
+    <td><a href="/table/create/<%= tableName %>" class="btn btn-outline-success btn-sm">생성</a></td>
+    <td><a href="/table/update/<%= tableName %>/<%= pkName %>/<%= pkValue %>" class="btn btn-outline-primary btn-sm">수정</a></td>
+    <td>
+        <a href="/table/delete/<%= tableName %>/<%= pkName %>/<%= pkValue %>" 
+           class="btn btn-outline-danger btn-sm" 
+           onclick="if(confirm('정말로 삭제하시겠습니까?')==false) return false;">삭제</a>
+    </td> 
+</tr>
+<% } %>
+        </tbody>
+    </table>
+</div>

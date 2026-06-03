@@ -1,0 +1,33 @@
+<table class="table table-bordered border-primary table-hover" style="text-align: center;">
+  <thead class="table-primary">
+    <tr>
+      <th>ID</th><th>PW</th><th>이름</th><th>성별</th><th>주소</th><th>전화번호</th><th>생일</th><th>클래스</th><th colspan="2">메뉴</th>
+    </tr>
+  </thead> 
+  <tbody>
+    <% for(var i = 0; i < persons.length; i++) { %>
+      <tr>
+        <td><%= persons[i].loginid %></td>
+        <td><%= persons[i].password %></td>
+        <td><%= persons[i].name %></td>
+        
+        <td><%= persons[i].mf === 'M' ? '남자' : (persons[i].mf === 'F' ? '여자' : persons[i].mf) %></td> 
+        
+        <td><%= persons[i].address %></td>
+        <td><%= persons[i].tel %></td>
+        <td><%= persons[i].birth %></td>
+        <td><%= persons[i].class %>(<%= persons[i].class === 'MNG' ? '관리자' : (persons[i].class === 'CST' ? '고객' : '기타') %>)</td>
+        
+        
+        <td><a href="/person/update/<%= persons[i].loginid %>" style="text-decoration: none;">수정</a></td>
+        <td><a href="/person/delete/<%= persons[i].loginid %>" onclick='if(confirm("정말로 삭제하시겠습니까?")==false){return false}' style="text-decoration: none;">삭제</a></td>
+      </tr>
+    <% } %>
+  </tbody>
+</table>
+
+<a href="/person/create"><button class="btn btn-outline-secondary btn-sm" type="button">고객 추가</button></a>
+
+<% if (persons.length === 0) { %>
+    <p>자료가 없으니 회원가입 버튼으로 회원을 추가해 주십시오.</p>
+<% } %>
